@@ -141,6 +141,19 @@ public final class Mapper {
     }
 
     /**
+     * Returns the last element of the list, or null if the list is null or empty.
+     * @param list the list to get the last element from
+     * @param <T> the type of items in the list
+     * @return the last element, or null if the list is null or empty
+     */
+    public static <T> T lastOrNull(List<T> list) {
+        if (list == null || list.isEmpty()) {
+            return null;
+        }
+        return list.get(list.size() - 1);
+    }
+
+    /**
      * Returns an empty map if the provided map is null.
      * @param map the map to check
      * @param <K> the type of keys in the map

@@ -159,19 +159,19 @@ public class MediaRssExtensions {
 
         // media:group / media:content
         registry.addOnItemTag(ITEM_PATHS, "media:group/media:content", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).ifPresent(g -> g.addMediaContent(new MediaContent())));
-        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:rating", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).ifPresent(g -> getLast(g.getMediaContents()).addMediaRating(new MediaRating())));
-        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:thumbnail", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).ifPresent(g -> getLast(g.getMediaContents()).addMediaThumbnail(new MediaThumbnail())));
-        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:category", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).ifPresent(g -> getLast(g.getMediaContents()).addMediaCategory(new MediaCategory())));
-        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:hash", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).ifPresent(g -> getLast(g.getMediaContents()).addMediaHash(new MediaHash())));
-        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:credit", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).ifPresent(g -> getLast(g.getMediaContents()).addMediaCredit(new MediaCredit())));
-        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:text", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).ifPresent(g -> getLast(g.getMediaContents()).addMediaText(new MediaText())));
-        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:restriction", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).ifPresent(g -> getLast(g.getMediaContents()).addMediaRestriction(new MediaRestriction())));
-        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:price", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).ifPresent(g -> getLast(g.getMediaContents()).addMediaPrice(new MediaPrice())));
-        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:license", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).ifPresent(g -> getLast(g.getMediaContents()).addMediaLicense(new MediaLicense())));
-        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:subTitle", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).ifPresent(g -> getLast(g.getMediaContents()).addMediaSubTitle(new MediaSubTitle())));
-        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:peerLink", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).ifPresent(g -> getLast(g.getMediaContents()).addMediaPeerLink(new MediaPeerLink())));
-        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:location", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).ifPresent(g -> getLast(g.getMediaContents()).addMediaLocation(new MediaLocation())));
-        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:scenes/media:scene", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).ifPresent(g -> getLast(g.getMediaContents()).addMediaScene(new MediaScene())));
+        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:rating", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).map(g -> Mapper.lastOrNull(g.getMediaContents())).ifPresent(c -> c.addMediaRating(new MediaRating())));
+        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:thumbnail", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).map(g -> Mapper.lastOrNull(g.getMediaContents())).ifPresent(c -> c.addMediaThumbnail(new MediaThumbnail())));
+        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:category", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).map(g -> Mapper.lastOrNull(g.getMediaContents())).ifPresent(c -> c.addMediaCategory(new MediaCategory())));
+        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:hash", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).map(g -> Mapper.lastOrNull(g.getMediaContents())).ifPresent(c -> c.addMediaHash(new MediaHash())));
+        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:credit", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).map(g -> Mapper.lastOrNull(g.getMediaContents())).ifPresent(c -> c.addMediaCredit(new MediaCredit())));
+        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:text", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).map(g -> Mapper.lastOrNull(g.getMediaContents())).ifPresent(c -> c.addMediaText(new MediaText())));
+        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:restriction", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).map(g -> Mapper.lastOrNull(g.getMediaContents())).ifPresent(c -> c.addMediaRestriction(new MediaRestriction())));
+        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:price", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).map(g -> Mapper.lastOrNull(g.getMediaContents())).ifPresent(c -> c.addMediaPrice(new MediaPrice())));
+        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:license", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).map(g -> Mapper.lastOrNull(g.getMediaContents())).ifPresent(c -> c.addMediaLicense(new MediaLicense())));
+        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:subTitle", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).map(g -> Mapper.lastOrNull(g.getMediaContents())).ifPresent(c -> c.addMediaSubTitle(new MediaSubTitle())));
+        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:peerLink", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).map(g -> Mapper.lastOrNull(g.getMediaContents())).ifPresent(c -> c.addMediaPeerLink(new MediaPeerLink())));
+        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:location", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).map(g -> Mapper.lastOrNull(g.getMediaContents())).ifPresent(c -> c.addMediaLocation(new MediaLocation())));
+        registry.addOnItemTag(ITEM_PATHS, "media:group/media:content/media:scenes/media:scene", item -> createIfNullOptional(item::getMediaGroup, item::setMediaGroup, MediaGroup::new).map(g -> Mapper.lastOrNull(g.getMediaContents())).ifPresent(c -> c.addMediaScene(new MediaScene())));
 
         // item
         registry.addOnItemTag(ITEM_PATHS, "media:rating", item -> item.addMediaRating(new MediaRating()));
@@ -771,7 +771,7 @@ public class MediaRssExtensions {
 
     private static void itemMediaGroupMediaContent(MediaRssItem item, String value, BiConsumer<MediaContent, String> setter) {
         item.getMediaGroup()
-                .map(group -> getLast(group.getMediaContents()))
+                .map(g -> Mapper.lastOrNull(g.getMediaContents()))
                 .ifPresent(content -> setter.accept(content, value));
     }
 
@@ -939,55 +939,63 @@ public class MediaRssExtensions {
 
     private static void itemMediaGroupMediaContentMediaTitle(MediaRssItem item, String value, BiConsumer<MediaTitle, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
         var title = createIfNull(content::getMediaTitle, content::setMediaTitle, MediaTitle::new);
         setter.accept(title, value);
     }
 
     private static void itemMediaGroupMediaContentMediaDescription(MediaRssItem item, String value, BiConsumer<MediaDescription, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
-        var title = createIfNull(content::getMediaDescription, content::setMediaDescription, MediaDescription::new);
-        setter.accept(title, value);
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
+        var description = createIfNull(content::getMediaDescription, content::setMediaDescription, MediaDescription::new);
+        setter.accept(description, value);
     }
 
     private static void itemMediaGroupMediaContentMediaKeywords(MediaRssItem item, String value, BiConsumer<MediaContent, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
         Mapper.split(value).forEach(keyword -> setter.accept(content, keyword));
     }
 
     private static void itemMediaGroupMediaContentMediaThumbnail(MediaRssItem item, String value, BiConsumer<MediaThumbnail, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
-        var credit = getLast(content.getMediaThumbnails());
-        setter.accept(credit, value);
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
+        var thumbnail = Mapper.lastOrNull(content.getMediaThumbnails());
+        if (thumbnail != null) setter.accept(thumbnail, value);
     }
 
     private static void itemMediaGroupMediaContentMediaCredit(MediaRssItem item, String value, BiConsumer<MediaCredit, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
-        var credit = getLast(content.getMediaCredits());
-        setter.accept(credit, value);
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
+        var credit = Mapper.lastOrNull(content.getMediaCredits());
+        if (credit != null) setter.accept(credit, value);
     }
 
     private static void itemMediaGroupMediaContentMediaCategory(MediaRssItem item, String value, BiConsumer<MediaCategory, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
-        var category = getLast(content.getMediaCategories());
-        setter.accept(category, value);
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
+        var category = Mapper.lastOrNull(content.getMediaCategories());
+        if (category != null) setter.accept(category, value);
     }
 
     private static void itemMediaGroupMediaContentMediaRating(MediaRssItem item, String value, BiConsumer<MediaRating, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
-        var rating = getLast(content.getMediaRatings());
-        setter.accept(rating, value);
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
+        var rating = Mapper.lastOrNull(content.getMediaRatings());
+        if (rating != null) setter.accept(rating, value);
     }
 
     private static void itemMediaGroupMediaContentMediaCommunityMediaTags(MediaRssItem item, String value, BiConsumer<MediaTags, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
         var community = createIfNull(content::getMediaCommunity, content::setMediaCommunity, MediaCommunity::new);
         var tags = createIfNull(community::getMediaTags, community::setMediaTags, MediaTags::new);
         setter.accept(tags, value);
@@ -995,7 +1003,8 @@ public class MediaRssExtensions {
 
     private static void itemMediaGroupMediaContentMediaCommunityMediaStarRating(MediaRssItem item, String value, BiConsumer<MediaStarRating, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
         var community = createIfNull(content::getMediaCommunity, content::setMediaCommunity, MediaCommunity::new);
         var starRating = createIfNull(community::getMediaStarRating, community::setMediaStarRating, MediaStarRating::new);
         setter.accept(starRating, value);
@@ -1003,7 +1012,8 @@ public class MediaRssExtensions {
 
     private static void itemMediaGroupMediaContentMediaCommunityMediaStatistics(MediaRssItem item, String value, BiConsumer<MediaStatistics, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
         var community = createIfNull(content::getMediaCommunity, content::setMediaCommunity, MediaCommunity::new);
         var statistics = createIfNull(community::getMediaStatistics, community::setMediaStatistics, MediaStatistics::new);
         setter.accept(statistics, value);
@@ -1011,99 +1021,113 @@ public class MediaRssExtensions {
 
     private static void itemMediaGroupMediaContentMediaCopyright(MediaRssItem item, String value, BiConsumer<MediaCopyright, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
         var copyright = createIfNull(content::getMediaCopyright, content::setMediaCopyright, MediaCopyright::new);
         setter.accept(copyright, value);
     }
 
     private static void itemMediaGroupMediaContentMediaHash(MediaRssItem item, String value, BiConsumer<MediaHash, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
-        var hash = getLast(content.getMediaHashes());
-        setter.accept(hash, value);
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
+        var hash = Mapper.lastOrNull(content.getMediaHashes());
+        if (hash != null) setter.accept(hash, value);
     }
 
     private static void itemMediaGroupMediaContentMediaPlayer(MediaRssItem item, String value, BiConsumer<MediaPlayer, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
         var player = createIfNull(content::getMediaPlayer, content::setMediaPlayer, MediaPlayer::new);
         setter.accept(player, value);
     }
 
     private static void itemMediaGroupMediaContentMediaRestriction(MediaRssItem item, String value, BiConsumer<MediaRestriction, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
-        var restriction = getLast(content.getMediaRestrictions());
-        setter.accept(restriction, value);
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
+        var restriction = Mapper.lastOrNull(content.getMediaRestrictions());
+        if (restriction != null) setter.accept(restriction, value);
     }
 
     private static void itemMediaGroupMediaContentMediaText(MediaRssItem item, String value, BiConsumer<MediaText, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
-        var text = getLast(content.getMediaTexts());
-        setter.accept(text, value);
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
+        var text = Mapper.lastOrNull(content.getMediaTexts());
+        if (text != null) setter.accept(text, value);
     }
 
     private static void itemMediaGroupMediaContentStringList(MediaRssItem item, String value, BiConsumer<MediaContent, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
         setter.accept(content, value);
     }
 
     private static void itemMediaGroupMediaContentMediaEmbed(MediaRssItem item, String value, BiConsumer<MediaEmbed, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
         var embed = createIfNull(content::getMediaEmbed, content::setMediaEmbed, MediaEmbed::new);
         setter.accept(embed, value);
     }
 
     private static void itemMediaGroupMediaContentMediaLicense(MediaRssItem item, String value, BiConsumer<MediaLicense, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
-        var license = getLast(content.getMediaLicenses());
-        setter.accept(license, value);
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
+        var license = Mapper.lastOrNull(content.getMediaLicenses());
+        if (license != null) setter.accept(license, value);
     }
 
     private static void itemMediaGroupMediaContentMediaSubTitle(MediaRssItem item, String value, BiConsumer<MediaSubTitle, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
-        var license = getLast(content.getMediaSubTitles());
-        setter.accept(license, value);
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
+        var subTitle = Mapper.lastOrNull(content.getMediaSubTitles());
+        if (subTitle != null) setter.accept(subTitle, value);
     }
 
     private static void itemMediaGroupMediaContentMediaPeerLink(MediaRssItem item, String value, BiConsumer<MediaPeerLink, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
-        var peerLinks = getLast(content.getMediaPeerLinks());
-        setter.accept(peerLinks, value);
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
+        var peerLink = Mapper.lastOrNull(content.getMediaPeerLinks());
+        if (peerLink != null) setter.accept(peerLink, value);
     }
 
     private static void itemMediaGroupMediaContentMediaRights(MediaRssItem item, String value, BiConsumer<MediaRights, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
         var rights = createIfNull(content::getMediaRights, content::setMediaRights, MediaRights::new);
         setter.accept(rights, value);
     }
 
     private static void itemMediaGroupMediaContentMediaScene(MediaRssItem item, String value, BiConsumer<MediaScene, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
-        var license = getLast(content.getMediaScenes());
-        setter.accept(license, value);
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
+        var scene = Mapper.lastOrNull(content.getMediaScenes());
+        if (scene != null) setter.accept(scene, value);
     }
 
     private static void itemMediaGroupMediaContentMediaStatus(MediaRssItem item, String value, BiConsumer<MediaStatus, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
         var status = createIfNull(content::getMediaStatus, content::setMediaStatus, MediaStatus::new);
         setter.accept(status, value);
     }
 
     private static void itemMediaGroupMediaContentMediaPrice(MediaRssItem item, String value, BiConsumer<MediaPrice, String> setter) {
         var group = createIfNull(item::getMediaGroup, item::setMediaGroup, MediaGroup::new);
-        var content = getLast(group.getMediaContents());
-        var price = getLast(content.getMediaPrices());
-        setter.accept(price, value);
+        var content = Mapper.lastOrNull(group.getMediaContents());
+        if (content == null) return;
+        var price = Mapper.lastOrNull(content.getMediaPrices());
+        if (price != null) setter.accept(price, value);
     }
 
     private static void itemMediaStatus(MediaRssItem item, String value, BiConsumer<MediaStatus, String> setter) {

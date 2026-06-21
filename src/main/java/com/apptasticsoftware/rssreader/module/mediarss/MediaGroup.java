@@ -38,7 +38,16 @@ public class MediaGroup extends MetadataImpl {
     }
 
     /**
-     * Set the media content
+     * Set the media contents
+     *
+     * @param mediaContents list of media content
+     */
+    public void setMediaContents(List<MediaContent> mediaContents) {
+        this.mediaContents = mediaContents;
+    }
+
+    /**
+     * Add a single media content
      *
      * @param mediaContent media content
      */
@@ -47,6 +56,18 @@ public class MediaGroup extends MetadataImpl {
             mediaContents = new ArrayList<>();
         }
         mediaContents.add(mediaContent);
+    }
+
+    /**
+     * Add multiple media contents
+     *
+     * @param mediaContents list of media content to add
+     */
+    public void addMediaContents(List<MediaContent> mediaContents) {
+        if (this.mediaContents == null) {
+            this.mediaContents = new ArrayList<>();
+        }
+        this.mediaContents.addAll(mediaContents);
     }
 
     @Override
